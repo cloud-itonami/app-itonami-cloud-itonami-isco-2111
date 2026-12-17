@@ -1,23 +1,16 @@
-export {
-  approveGovernorDirective,
-  escalateNovelClaim,
-  finalizeManuscriptDraft,
-  flagDatasetAnomaly,
-  scheduleInstrumentObservation,
-  submitProposalForGovernance,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AnomalyFlag,
-  GovernorDirective,
-  InstrumentSchedule,
-  ManuscriptDraft,
-  ResearchDataset,
-  ResearchProposal,
+  RepositoryAnchor,
+  Isco2111ConceptNode,
+  Isco2111CrosswalkEdge,
+  Isco2111Receipt,
+  Isco2111SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

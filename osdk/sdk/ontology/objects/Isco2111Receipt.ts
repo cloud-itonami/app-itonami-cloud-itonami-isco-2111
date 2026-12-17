@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ResearchDataset } from './ResearchDataset.js';
-import type { InstrumentSchedule } from './InstrumentSchedule.js';
-import type { GovernorDirective } from './GovernorDirective.js';
-import type { ManuscriptDraft } from './ManuscriptDraft.js';
+import type { Isco2111SchemeEntry } from './Isco2111SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,54 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ResearchProposal {
+export namespace Isco2111Receipt {
   export type PropertyKeys =
-    | 'category'
-    | 'confidenceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'directiveId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'manuscriptId'
-    | 'proposalId'
-    | 'requiresHumanReview'
-    | 'title'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly derivedManuscripts: $SingleLinkAccessor<ManuscriptDraft>;
-    readonly governingDirectives: $SingleLinkAccessor<GovernorDirective>;
-    readonly requiredSchedules: InstrumentSchedule.ObjectSet;
-    readonly targetedDatasets: ResearchDataset.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2111SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Category'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly category: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConfidenceScore'
-     */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DirectiveId'
-     */
-    readonly directiveId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,27 +70,39 @@ export namespace ResearchProposal {
     /**
      *   property status: active
      *
-     *   display name: 'ManuscriptId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manuscriptId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'ReceiptId'
      */
-    readonly proposalId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RequiresHumanReview'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiresHumanReview: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Title'
+     *   display name: 'RootCid'
      */
-    readonly title: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -120,38 +115,44 @@ export namespace ResearchProposal {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ResearchProposal, ResearchProposal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2111Receipt, Isco2111Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ResearchProposal.Props = keyof ResearchProposal.Props,
-  > = $Osdk.Instance<ResearchProposal, OPTIONS, K>;
+    K extends keyof Isco2111Receipt.Props = keyof Isco2111Receipt.Props,
+  > = $Osdk.Instance<Isco2111Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ResearchProposal.Props = keyof ResearchProposal.Props,
+    K extends keyof Isco2111Receipt.Props = keyof Isco2111Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ResearchProposal extends $ObjectTypeDefinition {
+export interface Isco2111Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ResearchProposal';
-  primaryKeyApiName: 'proposalId';
+  apiName: 'Isco2111Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ResearchProposal.ObjectSet;
-    props: ResearchProposal.Props;
-    linksType: ResearchProposal.Links;
-    strictProps: ResearchProposal.StrictProps;
-    requiredProps: 'proposalId';
-    apiName: 'ResearchProposal';
-    description: 'An autonomous proposal generated by the research advisor for dataset analysis, manuscript drafting, anomaly flagging, or instrument time requests.';
-    displayName: 'Research Proposal';
+    objectSet: Isco2111Receipt.ObjectSet;
+    props: Isco2111Receipt.Props;
+    linksType: Isco2111Receipt.Links;
+    strictProps: Isco2111Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2111Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2111.';
+    displayName: 'ISCO-2111 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,45 +160,30 @@ export interface ResearchProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      derivedManuscripts: $ObjectMetadata.Link<ManuscriptDraft, false>;
-      governingDirectives: $ObjectMetadata.Link<GovernorDirective, false>;
-      requiredSchedules: $ObjectMetadata.Link<InstrumentSchedule, true>;
-      targetedDatasets: $ObjectMetadata.Link<ResearchDataset, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco2111SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'proposalId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Category'
+       *   display name: 'CanonicalTargetId'
        */
-      category: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConfidenceScore'
-       */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DirectiveId'
-       */
-      directiveId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,27 +205,39 @@ export interface ResearchProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ManuscriptId'
+       *   display name: 'OntologyVerificationState'
        */
-      manuscriptId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'ReceiptId'
        */
-      proposalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresHumanReview'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiresHumanReview: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Title'
+       *   display name: 'RootCid'
        */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,22 +250,28 @@ export interface ResearchProposal extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ResearchProposal';
+    rid: 'ri.Isco2111Receipt';
     status: 'ACTIVE';
-    titleProperty: 'proposalId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ResearchProposal = {
+export const Isco2111Receipt = {
   type: 'object',
-  apiName: 'ResearchProposal',
+  apiName: 'Isco2111Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'proposalId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ResearchProposal',
+    rid: 'ri.Isco2111Receipt',
   },
-} satisfies ResearchProposal & { internalDoNotUseMetadata: { rid: string } } as ResearchProposal;
+} satisfies Isco2111Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2111Receipt;
