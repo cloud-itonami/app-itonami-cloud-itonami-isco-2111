@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ResearchProposal } from './ResearchProposal.js';
+import type { Isco2111ConceptNode } from './Isco2111ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InstrumentSchedule {
+export namespace Isco2111CrosswalkEdge {
   export type PropertyKeys =
-    | 'calibrationRequired'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'instrumentName'
-    | 'observationWindowEnd'
-    | 'observationWindowStart'
-    | 'priorityTier'
-    | 'proposalId'
-    | 'scheduleId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly supportingProposals: $SingleLinkAccessor<ResearchProposal>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2111ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CalibrationRequired'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly calibrationRequired: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,39 +82,33 @@ export namespace InstrumentSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'InstrumentName'
+     *   display name: 'MappingRelation'
      */
-    readonly instrumentName: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationWindowEnd'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly observationWindowEnd: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationWindowStart'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly observationWindowStart: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PriorityTier'
+     *   display name: 'TargetConceptCode'
      */
-    readonly priorityTier: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly proposalId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ScheduleId'
-     */
-    readonly scheduleId: $PropType['string'];
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace InstrumentSchedule {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InstrumentSchedule, InstrumentSchedule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2111CrosswalkEdge, Isco2111CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InstrumentSchedule.Props = keyof InstrumentSchedule.Props,
-  > = $Osdk.Instance<InstrumentSchedule, OPTIONS, K>;
+    K extends keyof Isco2111CrosswalkEdge.Props = keyof Isco2111CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2111CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InstrumentSchedule.Props = keyof InstrumentSchedule.Props,
+    K extends keyof Isco2111CrosswalkEdge.Props = keyof Isco2111CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InstrumentSchedule extends $ObjectTypeDefinition {
+export interface Isco2111CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InstrumentSchedule';
-  primaryKeyApiName: 'scheduleId';
+  apiName: 'Isco2111CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InstrumentSchedule.ObjectSet;
-    props: InstrumentSchedule.Props;
-    linksType: InstrumentSchedule.Links;
-    strictProps: InstrumentSchedule.StrictProps;
-    requiredProps: 'scheduleId';
-    apiName: 'InstrumentSchedule';
-    description: 'A scheduled observation or calibration window on a telescope or laboratory instrument.';
-    displayName: 'Instrument Schedule';
+    objectSet: Isco2111CrosswalkEdge.ObjectSet;
+    props: Isco2111CrosswalkEdge.Props;
+    linksType: Isco2111CrosswalkEdge.Links;
+    strictProps: Isco2111CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2111CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2111 concepts to external registries.';
+    displayName: 'ISCO-2111 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,42 @@ export interface InstrumentSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supportingProposals: $ObjectMetadata.Link<ResearchProposal, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco2111ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'scheduleId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CalibrationRequired'
+       *   display name: 'CanonicalTargetId'
        */
-      calibrationRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +217,33 @@ export interface InstrumentSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InstrumentName'
+       *   display name: 'MappingRelation'
        */
-      instrumentName: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationWindowEnd'
+       *   display name: 'OntologyVerificationState'
        */
-      observationWindowEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationWindowStart'
+       *   display name: 'RepositoryAnchorId'
        */
-      observationWindowStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PriorityTier'
+       *   display name: 'TargetConceptCode'
        */
-      priorityTier: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'TargetSchemeCode'
        */
-      proposalId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ScheduleId'
-       */
-      scheduleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface InstrumentSchedule extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.InstrumentSchedule';
+    rid: 'ri.Isco2111CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'scheduleId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InstrumentSchedule = {
+export const Isco2111CrosswalkEdge = {
   type: 'object',
-  apiName: 'InstrumentSchedule',
+  apiName: 'Isco2111CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'scheduleId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InstrumentSchedule',
+    rid: 'ri.Isco2111CrosswalkEdge',
   },
-} satisfies InstrumentSchedule & { internalDoNotUseMetadata: { rid: string } } as InstrumentSchedule;
+} satisfies Isco2111CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2111CrosswalkEdge;
